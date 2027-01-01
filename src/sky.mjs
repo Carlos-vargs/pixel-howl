@@ -4,7 +4,7 @@
 import { bitmap, disc, rect } from './draw.mjs';
 
 const WIDTH = 680;
-const FLIGHT_SECONDS = 1.1;
+const FLIGHT_SECONDS = 1.4;
 
 const CSS = '@keyframes drift{from{transform:translateX(-70px)}to{transform:translateX(690px)}}' +
   '.cloud{animation:drift linear infinite}' +
@@ -25,8 +25,8 @@ function shootingStar(name, period, flights) {
     `${percent(at - 0.01)}{opacity:0;transform:translate(${x}px,${y}px)}` +
     `${percent(at)}{opacity:1;transform:translate(${x}px,${y}px)}` +
     `${percent(at + FLIGHT_SECONDS)}{opacity:0;transform:translate(${x - 140}px,${y + 70}px)}`).join('');
-  let shape = rect(0, 0, 3, 3, '#fff');
-  for (let i = 1; i <= 7; i++) shape += `<g opacity="${(1 - i / 8).toFixed(2)}">${rect(i * 4, -i * 2, 4, 2, '#f2f3fa')}</g>`;
+  let shape = rect(-1, -1, 5, 5, '#fff');
+  for (let i = 1; i <= 12; i++) shape += `<g opacity="${(1 - i / 13).toFixed(2)}">${rect(i * 4, -i * 2, 4, 3, '#f2f3fa')}</g>`;
   return `<style>@keyframes ${name}{0%{opacity:0}${frames}100%{opacity:0}}.${name}{animation:${name} ${period}s linear infinite}</style>` +
     `<g class="${name}" opacity="0">${shape}</g>`;
 }
@@ -56,15 +56,15 @@ function nightSky() {
     out += i % 3 ? star : `<g class="star" style="animation-duration:${2 + (i % 7) * 0.6}s;animation-delay:-${(i % 11) * 0.4}s">${star}</g>`;
   }
   return out + disc(596, 46, 22, '#f6e3b0') + disc(606, 40, 18, '#121428') +
-    cloud(90, 40, 71, '#232747') + cloud(330, 16, 97, '#1d2040') + cloud(500, 74, 59, '#2a2e52') +
-    shootingStar('shoot1', 11, [[1.5, 560, 14], [7.2, 300, 22]]) +
-    shootingStar('shoot2', 17, [[4, 210, 12], [12.5, 640, 50]]) +
-    shootingStar('shoot3', 29, [[9, 470, 30], [21, 150, 40]]);
+    cloud(90, 40, 32, '#3a416c') + cloud(330, 16, 45, '#2f3559') + cloud(500, 74, 27, '#474f80') +
+    shootingStar('shoot1', 5, [[0.3, 560, 14], [2.8, 300, 22]]) +
+    shootingStar('shoot2', 7, [[1.6, 210, 12], [4.5, 640, 50]]) +
+    shootingStar('shoot3', 11, [[3.4, 470, 30], [8, 180, 40]]);
 }
 
 function daySky() {
   return disc(596, 46, 24, '#ffd75e') +
-    cloud(70, 34, 47, '#fff') + cloud(150, 20, 67, '#fff') + cloud(470, 28, 53, '#fff') + cloud(300, 8, 83, '#eaf7fd') +
+    cloud(70, 34, 28, '#fff') + cloud(150, 20, 39, '#fff') + cloud(470, 28, 33, '#fff') + cloud(300, 8, 49, '#eaf7fd') +
     flock('flock1', { period: 19, delay: 3, from: -50, to: 700, y: 36, birds: [[0, 0], [-22, 12], [-26, -10]] }) +
     flock('flock2', { period: 31, delay: 24, from: 700, to: -50, y: 70, birds: [[0, 0]] });
 }

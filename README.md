@@ -2,7 +2,7 @@
 
 A GitHub Action that draws your profile in pixel art, using the GitHub API:
 
-- a header that turns to day or night in your time zone
+- an animated header that turns to day or night in your time zone: shooting stars at night, birds and clouds by day
 - a stats card with your level, commits, pull requests, issues, stars and top languages
 - tiles for the AI tools and the stack you use
 - an animated snake that eats your contribution calendar

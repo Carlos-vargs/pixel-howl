@@ -1,4 +1,5 @@
-import { bitmap, box, canvas, disc, logo, rect, textWidth } from './draw.mjs';
+import { bitmap, box, canvas, logo, rect, textWidth } from './draw.mjs';
+import { sky } from './sky.mjs';
 
 const SUN = ['...x...', '.x...x.', '..xxx..', 'x.xxx.x', '..xxx..', '.x...x.', '...x...'];
 const MOON = ['..xxx..', '.xxx...', 'xxx....', 'xxx....', 'xxx....', '.xxx...', '..xxx..'];
@@ -10,13 +11,7 @@ export function header({ title, tagline, offset }, theme) {
   const day = theme.name === 'day';
   const svg = canvas(680, 160, `${title}. ${tagline}`);
   svg.add(box(0, 0, 680, 160, day ? '#8fd0f2' : '#121428', theme.line));
-  if (day) {
-    svg.add(disc(596, 46, 24, '#ffd75e'));
-    for (const [x, y] of [[70, 34], [150, 20], [470, 28]]) svg.add(rect(x + 8, y, 28, 8, '#fff'), rect(x, y + 8, 52, 10, '#fff'));
-  } else {
-    for (let i = 0; i < 60; i++) svg.add(rect(12 + ((i * 137) % 650), 10 + ((i * 53) % 86), 2, 2, i % 5 ? '#545a80' : '#f2f3fa'));
-    svg.add(disc(596, 46, 22, '#f6e3b0'), disc(606, 40, 18, '#121428'));
-  }
+  svg.add(sky(day));
   for (let x = 4; x < 676; x += 4) {
     const back = 26 + Math.round(Math.abs((x % 220) - 110) / 6) * 2;
     const front = 10 + Math.round(Math.abs(((x + 90) % 160) - 80) / 8) * 2;

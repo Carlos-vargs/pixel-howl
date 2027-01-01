@@ -57,6 +57,19 @@ test('renders self-contained SVG files', () => {
   assert.match(files['header.svg'], /Hi &#60;&#38;&#62;/);
 });
 
+test('the header sky is animated in both themes, with keyframes in order', () => {
+  for (const theme of ['day', 'night']) {
+    const { 'header.svg': svg } = render({ config: {}, art: null, data, user: 'a', offset: 0, now: new Date(), theme });
+    assert.match(svg, /class="cloud"/);
+    assert.match(svg, theme === 'day' ? /class="wing"/ : /class="shoot1"/);
+    for (const [, frames] of svg.matchAll(/@keyframes shoot\d\{((?:[\d.]+%\{[^}]*\})+)\}/g)) {
+      const stops = [...frames.matchAll(/([\d.]+)%/g)].map((m) => Number(m[1]));
+      assert.deepEqual(stops, [...stops].sort((x, y) => x - y));
+      assert.ok(stops.at(-1) <= 100);
+    }
+  }
+});
+
 test('an unknown icon or theme fails with a clear message', () => {
   const input = { art: null, data, user: 'a', offset: 0, now: new Date(), theme: 'day' };
   assert.throws(() => render({ ...input, config: { ai: [{ icon: 'nope', label: 'x' }] } }), /Unknown icon "nope"/);

@@ -1,0 +1,25 @@
+name: pixel-howl
+description: Pixel-art profile cards and an animated contribution snake, generated from the GitHub API
+inputs:
+  user:
+    description: GitHub login to draw
+    default: ${{ github.repository_owner }}
+  token:
+    description: Token for the GitHub API. The default one only sees public activity.
+    default: ${{ github.token }}
+  config:
+    description: Path to the JSON config in your repository
+    default: .github/pixel-howl/config.json
+  out:
+    description: Folder the SVG files are written to
+    default: dist
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        PIXEL_HOWL_USER: ${{ inputs.user }}
+        PIXEL_HOWL_CONFIG: ${{ inputs.config }}
+        PIXEL_HOWL_OUT: ${{ inputs.out }}
+      run: node "$GITHUB_ACTION_PATH/src/index.mjs"

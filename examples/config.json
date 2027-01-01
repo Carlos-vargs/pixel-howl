@@ -1,0 +1,8 @@
+{
+  "title": "Hi, I'm Ada",
+  "tagline": "Software Engineer",
+  "utcOffset": 0,
+  "hideLanguages": ["HTML", "CSS", "SCSS", "Blade"],
+  "ai": [{ "icon": "mcp", "label": "MCP" }],
+  "stack": [{ "icon": "typescript", "label": "TypeScript" }]
+}

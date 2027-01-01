@@ -1,5 +1,9 @@
 name: pixel-howl
 description: Pixel-art profile cards and an animated contribution snake, generated from the GitHub API
+author: Carlos-vargs
+branding:
+  icon: image
+  color: purple
 inputs:
   user:
     description: GitHub login to draw

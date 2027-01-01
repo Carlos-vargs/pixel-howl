@@ -9,6 +9,12 @@ A GitHub Action that draws your profile in pixel art, using the GitHub API:
 
 The images are plain SVG files committed to a branch of your own repository. There is no server to go down: if a run fails, the last images stay.
 
+<p align="center">
+  <img width="100%" src="https://raw.githubusercontent.com/Carlos-vargs/Carlos-vargs/output/header.svg" alt="Day or night header" /><br />
+  <img width="100%" src="https://raw.githubusercontent.com/Carlos-vargs/Carlos-vargs/output/card.svg" alt="Stats card" /><br />
+  <img width="100%" src="https://raw.githubusercontent.com/Carlos-vargs/Carlos-vargs/output/snake.svg" alt="Animated contribution snake" /><br />
+</p>
+
 ## Use it
 
 In your profile repository, add `.github/pixel-howl/config.json` (see [examples/config.json](examples/config.json)) and this workflow as `.github/workflows/pixel-howl.yml`:
